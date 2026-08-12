@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스위트 월드 홈페이지 반응형</title>
+    <link rel="stylesheet" href="./css/home.css">
+
+</head>
+
+<body>
+
+    <header> </header>
+
+    <main class="hero">
+        <div class="sparkles">
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+        </div>
+        <div class="logo">
+            <img src="./img/logo.png" alt="logo">
+        </div>
+        <!-- 시작 -->
+        <section id="sweetie">
+            <!-- Sweetie's World -->
+            <div class="hero-characters">
+
+
+                <img class="sweetie" src="./img/ssweetie.png" alt="스위티">
+
+
+            </div>
+            <h1>Sweetie's World</h1>
+
+            <p>
+                향기로 마음을 따뜻하게 만드는<br>
+                친구들을 만나보세요.
+            </p>
+            <div id="hero-scroll">
+                <div class="scroll">↓</div>
+            </div>
+        </section>
+
+
+
+    </main>
+
+    <section id="berry">
+        <div class="berry-content">
+            <img class="berry" src="./img/berry.png" alt="베리">
+
+            <div class="berry-text">
+                <h2>Berry</h2>
+                <P>안녕하세요! 저는 행복한 디저트를 만드는 베리예요.
+                    <br>향기 공방 옆에서 작은 디저트 가게를 운영하고 있어요.
+                </P>
+            </div>
+        </div>
+
+        <div class="scroll">↓</div>
+    </section>
+
+
+
+    <section id="mochi">
+        <img class="mochi" src="./img/mochi.png" alt="모찌">
+        <div class="mochi-text">
+            <h2>Mochi</h2>
+            <P>모찌는 혼자보다는 함께 있을 때 마음이 편한 아이예요.
+                <br>무릎에 턱을 올려 애정을 표현해요.
+            </P>
+        </div>
+
+        <div class="scroll">↓</div>
+    </section>
+
+
+
+
+    <section id="luna">
+        <img class="luna" src="./img/luna.png" alt="루나">
+        <div class="luna-text">
+            <h2>Luna</h2>
+            <P>루나는 스위티 마을에서 가장 유명한 향 조향사예요.
+                <br>차가워 보이지만 사실 누구보다 향기에 진심인 고양이예요.
+            </P>
+        </div>
+
+        <div class="scroll">↓</div>
+    </section>
+
+
+
+
+    <section id="bubble">
+        <img class="bubble" src="./img/bubble.png" alt="버블">
+        <div class="bubble-text">
+            <h2>Bubble</h2>
+            <P>버블이는 둥글둥글한 노란 오리예요.
+                <br>웃으면 주변에 작은 거품이 뿅뿅 떠다녀요.
+            </P>
+        </div>
+        <div class="scroll">↓</div>
+    </section>
+
+
+
+
+    <section id="rose">
+        <div class="petals">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <img src="./img/rose.png" alt="장미정원">
+        <div class="village-intro">
+            장미정원을 지나면,<br>
+            친구들이 살아가는 향기마을이 펼쳐져요.
+        </div>
+
+
+    </section>
+
+
+
+    <section id="World">
+        <img src="./img/map.png" alt="마을 맵">
+    </section>
+
+    <footer>
+        <h3>Sweetie's World</h3>
+        <p>향기로 마음을 따뜻하게 만드는 작은 이야기</p>
+        <small>© 2026 Sweetie's World</small>
+    </footer>
+
+
+
+    <script>
+        const items = document.querySelectorAll(
+            '.berry-content, .luna, .luna-text, .mochi, .mochi-text, .bubble, .bubble-text, #rose img, .village-intro, #World img'
+        );
+
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.4
+        });
+        items.forEach((item) => {
+            observer.observe(item);
+        });
+    </script>
+
+</body>
+
+</html>
